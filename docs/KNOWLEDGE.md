@@ -1,52 +1,25 @@
-# sa-riyadh-pass 專案知識庫
+# Knowledge — `sa-riyadh-pass`
 
-> 最後壓縮日期：待初次整理
-> 本檔為 `sa-riyadh-pass` 專案專屬知識（純標準 Markdown、隨專案 Git 保存，換任何 AI 皆可無痛接手；壓縮後建議 ≤ 150 行，不抄錄全域共通規範）。完整規則見 `../webapp-kit/docs/KNOWLEDGE.md`。
+## 🎯 願景、憲法與真人原話
 
-## 領域與參考關係（R223）
+- 本工具為沙烏地阿拉伯利雅德公共運輸（Riyadh Metro & Riyadh Bus / Darb）專屬 `(A)` 類票卡比較試算機（`data-region="SA"`、`SA-01`、`Asia/Riyadh`、`SAR`），支援英文 LTR 與阿拉伯文 RTL 雙語一鍵切換，100% 離線本機運算。
+- 嚴守 R266 全套護欄：Exact `BigInt` halalas（`moneyDigits: 2`）、`lookup.exact`、無效草稿時連同 `traceRuleVal` 與動態條目標籤原子撤回、單步 30 天取整、`weekdayDays (0..5) + weekendDays (0..2) <= 7`、明確揭露 3 日／7 日票連續日數假設、平手感知提示、動態次優方案名稱、預設不外洩行程分享（`privacy.share: "none"`）。
 
-依共用庫 docs/KNOWLEDGE-LINKS.md 填主領域、次領域、家族文件及功能關係。沒有母版可留空陣列。僅記可公開的依據。
+## 💡 給人看的技術真相與決策依據
 
-```knowledge-links
-{"app":"sa-riyadh-pass","domain":"待填","secondary":[],"families":[],"links":[]}
-```
+- **官方費率來源與生效日**：利雅德地鐵於 `2024-12-01` 正式啟用，由利雅德市皇家委員會（RCRC：`https://www.rcrc.gov.sa/en/faqs/`、`https://www.rcrc.gov.sa/faqs/`、`https://www.rcrc.gov.sa/en/rcrc-announces-sequential-operation-schedule-of-riyadh-metro-lines/`）與利雅德公共運輸（RPT / Darb, `https://rpt.sa/`）發布地鐵＋公車整合票價：
+  - Standard Class：2 小時 `4 SAR`、3 天 `20 SAR`、7 天 `40 SAR`、30 天 `140 SAR`
+  - First Class（地鐵頭等車廂＋公車，精確 2.5×）：2 小時 `10 SAR`、3 天 `50 SAR`、7 天 `100 SAR`、30 天 `350 SAR`
+  - 50% Concession（RCRC 明定適用所有票價，包含 Standard `2 / 10 / 20 / 70 SAR` 與 First Class `5 / 25 / 50 / 175 SAR`；法定資格為一般教育學生 6–18 歲、大學生、60+ 長者、身障者含 1 名陪同、癌症病患含 1 名陪同、烈士一等親，需註冊 Darb 卡）
+  - 6 歲以下兒童由付費成人陪同免費；實體 Darb 卡一次性製卡費 `10 SAR`（Darb App 數位 QR 與感應式銀行卡 / mada / Apple Pay 為 `0 SAR`），已於說明與免責條文清楚揭露且不混入純票價比較。
+- **沙烏地週制**：沙烏地阿拉伯標準工作日為週日至週四（Sun–Thu, 0–5 天），週末為週五與週六（Fri–Sat, 0–2 天），故介面明確標示 `(Sun–Thu)` 與 `(Fri–Sat)`（阿拉伯文 `أحد–خميس` 與 `جمعة–سبت`）。
+- **RTL 與雙向排版防護**：參照 `ae-nol-pass`，所有 `SAR` 金額使用 `CalculatorKit.formatMoneyBidi`、混排數字使用 `CalculatorKit.isolateLtr`、數值輸入步進器固定 `.ck-ltr-field`（`dir="ltr"`），並支援東部阿拉伯數字（`٠-٩`）正規化。
 
-## ⚠️ 待裁決衝突／待確認是否過時
+## ⭐ 核心決策與踩坑解法
 
-依 [測試範圍與來源索引](../tools/test-profile.json) 回查原始定案與限制。遇未解衝突列出具體證據與選項，其他驗收繼續。初審只提供中性資料。
+- 將 3 種資格設計為互斥 `fareTier`（`standard` / `first` / `concession`），避免出現「頭等艙＋50% 優待」的非法組合，同時以 `lookup.exact` 精確查表確保無誤差。
+- 4 組情境預設各自對應明確贏家（Occasional 2-Hour → 2 小時票、3-Day Visitor → 3 天票、Daily 30d Std → 30 天標準票、First Class 30d → 30 天頭等票），另有 7 天票與 21 天／22 天轉折點納入 16 組獨立手算 Oracle 與 R230 探針驗證。
 
-（目前無）
+## 📥 近期收件區
 
-## 🎯 第一層：願景、憲法與真人定案（神聖不可動區）
-
-> 僅在使用者明確拍板後才可增修或廢止；壓縮時不得自動刪除或改寫。任何 AI 接手前必先完整閱讀此區。
-
-### 專案願景與「為什麼要做」
-- （用一句話寫明本專案的核心價值與存在理由）
-
-### 🏛️ 不可動憲法原則
-- （待本專案確立不可妥協的核心原則後補入）
-
-### 真人定案摘要與代號
-- 只存可公開摘要。私人原話及私人路徑不入庫。沿用 tools/test-profile.json 來源 ID，記核准日期、版本、理由、保護的操作與畫面、例外和取代關係。指定保留舊版時附基準提交與核准差異。
-
-## 💡 第二層：給人看的技術真相與決策依據（消滅 AI 黑盒）
-
-> 專門用白話記錄「AI 知道、但真人未必清楚」的平台限制、隱藏假設、技術取捨代價與未來升級選項，供使用者隨時據以下決定。
-
-- （範例：`YYYY-MM-DD`｜平台限制／取捨主題｜白話說明影響與代價｜未來可選方案）
-
-## ⭐ 第三層：核心決策與踩坑解法（按重要度排序）
-
-### 關鍵決策（為何這樣做）
-- （範例：`YYYY-MM-DD`｜主題｜結論與理由｜捨棄方案）
-
-### 踩坑與解法（防重踩）
-- （範例：`YYYY-MM-DD`｜現象｜根因與解法｜選填單向提煉標籤 `[promote:family]` 或 `[promote:global]`）
-
-### 🚫 故意不做／已否決方案（Anti-Patterns）
-- （範例：`YYYY-MM-DD`｜刻意不做／已否決的做法｜一句原因，防止後續 AI 重複提議或重踩）
-
-## 📥 第四層：近期討論收件區（待壓縮）
-
-> 日常討論拍板、解坑、換題、收尾或點名記錄時自動追加於此；滿 10 則、超過 180 行、滿 30 天或里程碑完成時壓縮上移並清空。跨案有價值者加 `[promote:family]` 或 `[promote:global]` 供 `knowledge-check.mjs` 自動彙總。
+- `2026-12-30`：建立 `sa-riyadh-pass` `v001 · Beta` 完整程式碼、16 組獨立手算 Oracle、8 組 R230 探針與英阿雙語 RTL 介面。

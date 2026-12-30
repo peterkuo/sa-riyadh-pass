@@ -1,6 +1,6 @@
 {
-  "name": "sa-riyadh-pass",
-  "short_name": "sa-riyadh-pass",
+  "name": "Riyadh Metro & Bus Darb Pass Calculator",
+  "short_name": "Riyadh Pass",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

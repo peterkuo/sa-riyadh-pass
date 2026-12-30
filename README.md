@@ -1,45 +1,42 @@
-# sa-riyadh-pass
+# Riyadh Metro & Bus Darb Pass Calculator (`sa-riyadh-pass`)
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+> **Version**: `v001 · Beta` · `(A)`-class Saudi Arabia (`SA`, `SA-01`, `Asia/Riyadh`) · Bilingual `[en, ar]` with full Arabic RTL & Bidi support
 
-## Page views
+100% offline-first calculator comparing **Riyadh Public Transport (RPT / Darb)** integrated Riyadh Metro & Riyadh Bus fares: **2-Hour Tickets vs 3-Day Pass vs 7-Day Pass vs 30-Day Pass** across **Standard Class**, **First Class (2.5×)**, **Standard 50% Concession**, and **First Class 50% Concession** tiers.
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/sa-riyadh-pass/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+## Official Fare Table (Effective 2024-12-01, Verified 2025/2026)
 
-## Updates and offline use
+Sources:
+- [Riyadh Public Transport (`rpt.sa`)](https://rpt.sa/)
+- [RCRC Official FAQs — English (`rcrc.gov.sa/en/faqs/`)](https://www.rcrc.gov.sa/en/faqs/)
+- [RCRC Official FAQs — Arabic (`rcrc.gov.sa/faqs/`)](https://www.rcrc.gov.sa/faqs/)
+- [RCRC Riyadh Metro Sequential Operation Schedule (`rcrc.gov.sa`)](https://www.rcrc.gov.sa/en/rcrc-announces-sequential-operation-schedule-of-riyadh-metro-lines/)
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
+| Tier | 2-Hour Ticket | 3-Day Pass | 7-Day Pass | 30-Day Pass |
+| --- | ---: | ---: | ---: | ---: |
+| **Standard Class** | SAR 4.00 | SAR 20.00 | SAR 40.00 | SAR 140.00 |
+| **First Class (2.5×)** | SAR 10.00 | SAR 50.00 | SAR 100.00 | SAR 350.00 |
+| **Standard 50% Concession** | SAR 2.00 | SAR 10.00 | SAR 20.00 | SAR 70.00 |
+| **First Class 50% Concession** | SAR 5.00 | SAR 25.00 | SAR 50.00 | SAR 175.00 |
 
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
+- **2-Hour Unlimited Transfers**: Unlimited transfers between Riyadh Metro and Riyadh Bus within 2 hours of first validation count as 1 ticket.
+- **50% Concession Eligibility (All Fares)**: General education students (ages 6–18), university students, seniors 60+, persons with disabilities (+1 companion), cancer patients (+1 companion), and first-degree relatives of martyrs via a registered Darb card.
+- **Children Policy**: Children aged 6 and under ride free when accompanied by a fare-paying adult.
+- **Darb Card Fee**: Digital QR tickets (Darb App) and contactless bank cards / mada / Apple Pay have **SAR 0** issuance fee; optional physical Darb smartcard carries a one-time **SAR 10** fee (excluded from fare comparison).
 
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
+## Technical Architecture
 
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
+- **Exact `BigInt` Halalas Engine**: Powered by `calculator-kit` (`moneyDigits: 2`, `HALF_UP` / `CEIL`), zero floating-point drift.
+- **RTL & Bidi Safety**: Dynamic `dir="rtl"` when switched to Arabic (`ar`), `CalculatorKit.formatMoneyBidi` for SAR amounts, `CalculatorKit.isolateLtr` for mixed-direction numbers/formulas, `.ck-ltr-field` on numeric steppers, and Eastern Arabic digit (`٠-٩`) normalization.
+- **Privacy by Default**: `privacy.share: "none"` with opt-in `#shareIncludeScenarioBtn`; 100% local execution, standalone `offline.html` single-file download.
 
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
+## Verification
 
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
-
-## Development
-
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
-
-```sh
-node tools/prepare-preview.mjs
+```powershell
 node --test tools/verify.mjs
-node tools/preview.mjs
+node ../webapp-kit/tools/test-profile.mjs . --require-confirmed
+node ../webapp-kit/tools/stability-lint.mjs . --strict
+node ../webapp-kit/tools/stability-smoke.mjs .
 ```
 
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
-
-## Author and license
-
-I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
-
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+MIT License · by TaiOne

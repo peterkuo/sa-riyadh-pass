@@ -1,0 +1,855 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "sa-riyadh-pass",
+  "cases": [
+    {
+      "id": "SA-RPT-01-DEFAULT-DAILY-30D-STANDARD",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-Standard-4-20-40-140SAR"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "30",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "extraTickets": "2"
+      },
+      "expected": {
+        "ticket2hHalalas": "400",
+        "pass3dHalalas": "2000",
+        "pass7dHalalas": "4000",
+        "pass30dHalalas": "14000",
+        "weeklyTravelDays": "5",
+        "weeklyTickets": "10",
+        "scheduledTickets": "43",
+        "totalTickets": "45",
+        "cost2hHalalas": "18000",
+        "pass3dCount": "10",
+        "cost3dHalalas": "20000",
+        "pass7dCount": "5",
+        "cost7dHalalas": "20000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "3",
+        "bestCostHalalas": "14000",
+        "secondBestCostHalalas": "18000",
+        "savingsVsNextBestHalalas": "4000",
+        "savingsVs2hHalalas": "4000",
+        "effectiveDailyCostHalalas": "467",
+        "breakEven3dTickets": "5",
+        "breakEven7dTickets": "10",
+        "breakEven30dTickets": "35"
+      },
+      "derivation": [
+        "RPT Standard Class (from 2024-12-01): 4 SAR 2h, 20 SAR 3d, 40 SAR 7d, 140 SAR 30d.",
+        "Single-step 30-day rounding: round_half_up(10 * 30 / 7) + 2 = 43 + 2 = 45 tickets.",
+        "2-Hour 180 SAR vs 30-Day 140 SAR -> 30-Day Pass wins by 40 SAR (4000 halalas)."
+      ]
+    },
+    {
+      "id": "SA-RPT-02-OCCASIONAL-2H-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-Standard-Occasional-2H"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "30",
+        "weekdayDays": "2",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "extraTickets": "2"
+      },
+      "expected": {
+        "weeklyTravelDays": "2",
+        "weeklyTickets": "4",
+        "scheduledTickets": "17",
+        "totalTickets": "19",
+        "cost2hHalalas": "7600",
+        "cost3dHalalas": "20000",
+        "cost7dHalalas": "20000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "0",
+        "bestCostHalalas": "7600",
+        "secondBestCostHalalas": "14000",
+        "savingsVsNextBestHalalas": "6400",
+        "savingsVs2hHalalas": "0",
+        "effectiveDailyCostHalalas": "253"
+      },
+      "derivation": [
+        "round_half_up(4 * 30 / 7) + 2 = 17 + 2 = 19 tickets -> 19 * 4 SAR = 76 SAR beats 30-Day Pass (140 SAR) by 64 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-03-SHORT-TRIP-3D-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-Standard-3Day-Visitor"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "3",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "tripsPerDay": "3",
+        "extraTickets": "0"
+      },
+      "expected": {
+        "weeklyTravelDays": "7",
+        "weeklyTickets": "21",
+        "scheduledTickets": "9",
+        "totalTickets": "9",
+        "cost2hHalalas": "3600",
+        "pass3dCount": "1",
+        "cost3dHalalas": "2000",
+        "pass7dCount": "1",
+        "cost7dHalalas": "4000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "1",
+        "bestCostHalalas": "2000",
+        "secondBestCostHalalas": "3600",
+        "savingsVsNextBestHalalas": "1600",
+        "savingsVs2hHalalas": "1600",
+        "effectiveDailyCostHalalas": "667"
+      },
+      "derivation": [
+        "3-day Riyadh visit with 3 tickets/day = 9 tickets: 1x 3-Day Pass (20 SAR) beats 2-Hour (36 SAR) by 16 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-04-FIRST-CLASS-30D-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-FirstClass-10-50-100-350SAR"
+      ],
+      "input": {
+        "fareTier": "first",
+        "planDays": "30",
+        "weekdayDays": "5",
+        "weekendDays": "1",
+        "tripsPerDay": "2",
+        "extraTickets": "0"
+      },
+      "expected": {
+        "ticket2hHalalas": "1000",
+        "pass3dHalalas": "5000",
+        "pass7dHalalas": "10000",
+        "pass30dHalalas": "35000",
+        "weeklyTravelDays": "6",
+        "weeklyTickets": "12",
+        "scheduledTickets": "51",
+        "totalTickets": "51",
+        "cost2hHalalas": "51000",
+        "pass3dCount": "10",
+        "cost3dHalalas": "50000",
+        "pass7dCount": "5",
+        "cost7dHalalas": "50000",
+        "cost30dHalalas": "35000",
+        "cheapestOptionCode": "3",
+        "bestCostHalalas": "35000",
+        "secondBestCostHalalas": "50000",
+        "savingsVsNextBestHalalas": "15000",
+        "savingsVs2hHalalas": "16000",
+        "effectiveDailyCostHalalas": "1167"
+      },
+      "derivation": [
+        "First Class 30-day commuter (6 d/wk, 2/d = 51 tickets): 30-Day Pass (350 SAR) beats 5x7d / 10x3d (500 SAR) by 150 SAR and 2-Hour (510 SAR) by 160 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-05-WEEKLY-7D-VISITOR-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-Standard-7Day-Visitor"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "7",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "tripsPerDay": "2",
+        "extraTickets": "0"
+      },
+      "expected": {
+        "totalTickets": "14",
+        "cost2hHalalas": "5600",
+        "pass3dCount": "3",
+        "cost3dHalalas": "6000",
+        "pass7dCount": "1",
+        "cost7dHalalas": "4000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "2",
+        "bestCostHalalas": "4000",
+        "secondBestCostHalalas": "5600",
+        "savingsVsNextBestHalalas": "1600",
+        "savingsVs2hHalalas": "1600",
+        "effectiveDailyCostHalalas": "571"
+      },
+      "derivation": [
+        "7-day stay (14 tickets): 1x 7-Day Pass (40 SAR) beats 2-Hour (56 SAR) by 16 SAR and 3x 3-Day (60 SAR) by 20 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-06-TWO-WEEK-ROTATION-7D-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-Standard-14Day-Rotation"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "14",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "tripsPerDay": "2",
+        "extraTickets": "0"
+      },
+      "expected": {
+        "totalTickets": "28",
+        "cost2hHalalas": "11200",
+        "pass3dCount": "5",
+        "cost3dHalalas": "10000",
+        "pass7dCount": "2",
+        "cost7dHalalas": "8000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "2",
+        "bestCostHalalas": "8000",
+        "secondBestCostHalalas": "10000",
+        "savingsVsNextBestHalalas": "2000",
+        "savingsVs2hHalalas": "3200"
+      },
+      "derivation": [
+        "14-day work rotation: 2x 7-Day Pass (80 SAR) beats 5x 3-Day (100 SAR) by 20 SAR and 2-Hour (112 SAR) by 32 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-07-CONCESSION-STUDENT-30D-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-Concession-50Pct-2-10-20-70SAR"
+      ],
+      "input": {
+        "fareTier": "concession",
+        "planDays": "30",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "extraTickets": "2"
+      },
+      "expected": {
+        "ticket2hHalalas": "200",
+        "pass3dHalalas": "1000",
+        "pass7dHalalas": "2000",
+        "pass30dHalalas": "7000",
+        "totalTickets": "45",
+        "cost2hHalalas": "9000",
+        "cost3dHalalas": "10000",
+        "cost7dHalalas": "10000",
+        "cost30dHalalas": "7000",
+        "cheapestOptionCode": "3",
+        "bestCostHalalas": "7000",
+        "secondBestCostHalalas": "9000",
+        "savingsVsNextBestHalalas": "2000",
+        "savingsVs2hHalalas": "2000",
+        "effectiveDailyCostHalalas": "233"
+      },
+      "derivation": [
+        "50% Concession (Student/Senior 60+/PWD): 30-Day Pass (70 SAR) beats 45x 2-Hour (90 SAR) by 20 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-08-3D-CLIFF-5-TICKETS-EXACT-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-BreakEven-3D-5Tickets"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "3",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "tripsPerDay": "1",
+        "extraTickets": "5"
+      },
+      "expected": {
+        "totalTickets": "5",
+        "cost2hHalalas": "2000",
+        "cost3dHalalas": "2000",
+        "cost7dHalalas": "4000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "0",
+        "bestCostHalalas": "2000",
+        "secondBestCostHalalas": "2000",
+        "savingsVsNextBestHalalas": "0"
+      },
+      "derivation": [
+        "5x 4 SAR = 20 SAR exact tie with 3-Day Pass (20 SAR); savingsVsNextBestHalalas = 0."
+      ]
+    },
+    {
+      "id": "SA-RPT-09-3D-CLIFF-6-TICKETS-PASS-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-BreakEven-3D-6Tickets"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "3",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "tripsPerDay": "1",
+        "extraTickets": "6"
+      },
+      "expected": {
+        "totalTickets": "6",
+        "cost2hHalalas": "2400",
+        "cost3dHalalas": "2000",
+        "cheapestOptionCode": "1",
+        "bestCostHalalas": "2000",
+        "secondBestCostHalalas": "2400",
+        "savingsVsNextBestHalalas": "400"
+      },
+      "derivation": [
+        "6x 4 SAR = 24 SAR > 20 SAR -> 3-Day Pass wins by 4 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-10-7D-CLIFF-10-TICKETS-EXACT-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-BreakEven-7D-10Tickets"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "7",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "tripsPerDay": "1",
+        "extraTickets": "10"
+      },
+      "expected": {
+        "totalTickets": "10",
+        "cost2hHalalas": "4000",
+        "cost3dHalalas": "6000",
+        "cost7dHalalas": "4000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "0",
+        "bestCostHalalas": "4000",
+        "secondBestCostHalalas": "4000",
+        "savingsVsNextBestHalalas": "0"
+      },
+      "derivation": [
+        "10x 4 SAR = 40 SAR exact tie with 7-Day Pass (40 SAR)."
+      ]
+    },
+    {
+      "id": "SA-RPT-11-7D-CLIFF-11-TICKETS-PASS-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-BreakEven-7D-11Tickets"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "7",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "tripsPerDay": "1",
+        "extraTickets": "11"
+      },
+      "expected": {
+        "totalTickets": "11",
+        "cost2hHalalas": "4400",
+        "cost7dHalalas": "4000",
+        "cheapestOptionCode": "2",
+        "bestCostHalalas": "4000",
+        "secondBestCostHalalas": "4400",
+        "savingsVsNextBestHalalas": "400"
+      },
+      "derivation": [
+        "11x 4 SAR = 44 SAR > 40 SAR -> 7-Day Pass wins by 4 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-12-30D-CLIFF-35-TICKETS-EXACT-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-BreakEven-30D-35Tickets"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "30",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "tripsPerDay": "1",
+        "extraTickets": "35"
+      },
+      "expected": {
+        "totalTickets": "35",
+        "cost2hHalalas": "14000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "0",
+        "bestCostHalalas": "14000",
+        "secondBestCostHalalas": "14000",
+        "savingsVsNextBestHalalas": "0"
+      },
+      "derivation": [
+        "35x 4 SAR = 140 SAR exact tie with 30-Day Pass (140 SAR)."
+      ]
+    },
+    {
+      "id": "SA-RPT-13-30D-CLIFF-36-TICKETS-PASS-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-BreakEven-30D-36Tickets"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "30",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "tripsPerDay": "1",
+        "extraTickets": "36"
+      },
+      "expected": {
+        "totalTickets": "36",
+        "cost2hHalalas": "14400",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "3",
+        "bestCostHalalas": "14000",
+        "secondBestCostHalalas": "14400",
+        "savingsVsNextBestHalalas": "400"
+      },
+      "derivation": [
+        "36x 4 SAR = 144 SAR > 140 SAR -> 30-Day Pass wins by 4 SAR."
+      ]
+    },
+    {
+      "id": "SA-RPT-14-ZERO-TICKETS-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-ZeroTickets"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "30",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "tripsPerDay": "1",
+        "extraTickets": "0"
+      },
+      "expected": {
+        "weeklyTravelDays": "0",
+        "totalTickets": "0",
+        "cost2hHalalas": "0",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "0",
+        "bestCostHalalas": "0",
+        "secondBestCostHalalas": "14000",
+        "savingsVsNextBestHalalas": "14000",
+        "effectiveDailyCostHalalas": "0"
+      },
+      "derivation": [
+        "0 tickets -> 2-Hour costs 0 SAR and cleanly wins without division errors."
+      ]
+    },
+    {
+      "id": "SA-RPT-15-MAX-BOUNDARY-FIRST-CLASS-30D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-MaxBoundary-FirstClass"
+      ],
+      "input": {
+        "fareTier": "first",
+        "planDays": "30",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "tripsPerDay": "6",
+        "extraTickets": "40"
+      },
+      "expected": {
+        "weeklyTravelDays": "7",
+        "weeklyTickets": "42",
+        "scheduledTickets": "180",
+        "totalTickets": "220",
+        "cost2hHalalas": "220000",
+        "cost3dHalalas": "50000",
+        "cost7dHalalas": "50000",
+        "cost30dHalalas": "35000",
+        "cheapestOptionCode": "3",
+        "bestCostHalalas": "35000",
+        "secondBestCostHalalas": "50000",
+        "savingsVsNextBestHalalas": "15000",
+        "savingsVs2hHalalas": "185000"
+      },
+      "derivation": [
+        "Max bounds First Class (30d, 7 d/wk, 6/d, 40 extra = 220 tickets): 30-Day Pass (350 SAR) saves 1,850 SAR vs 2-Hour."
+      ]
+    },
+    {
+      "id": "SA-RPT-16-PLAN-21D-7D-BEATS-30D-CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RPT-Darb-2024-12-01-Plan21d-vs-30d-Cliff"
+      ],
+      "input": {
+        "fareTier": "standard",
+        "planDays": "21",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "tripsPerDay": "2",
+        "extraTickets": "0"
+      },
+      "expected": {
+        "totalTickets": "42",
+        "cost2hHalalas": "16800",
+        "pass3dCount": "7",
+        "cost3dHalalas": "14000",
+        "pass7dCount": "3",
+        "cost7dHalalas": "12000",
+        "cost30dHalalas": "14000",
+        "cheapestOptionCode": "2",
+        "bestCostHalalas": "12000",
+        "secondBestCostHalalas": "14000",
+        "savingsVsNextBestHalalas": "2000",
+        "savingsVs2hHalalas": "4800"
+      },
+      "derivation": [
+        "At 21 consecutive days (3 weeks), 3x 7-Day Pass (120 SAR) beats 30-Day Pass (140 SAR) by 20 SAR; at 22 days, 4x 7-Day (160 SAR) loses to 30-Day Pass (140 SAR)."
+      ]
+    },
+    {
+      "id": "SA-RPT-17-FIRST-CLASS-50PCT-CONCESSION-30D",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "sa-rpt-darb-2024-2026",
+      "sourceRefs": [
+        "RCRC-FAQ-50Pct-AllFares-FirstClass-5-25-50-175SAR"
+      ],
+      "input": {
+        "fareTier": "first_concession",
+        "planDays": "30",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "extraTickets": "2"
+      },
+      "expected": {
+        "ticket2hHalalas": "500",
+        "pass3dHalalas": "2500",
+        "pass7dHalalas": "5000",
+        "pass30dHalalas": "17500",
+        "totalTickets": "45",
+        "cost2hHalalas": "22500",
+        "cost3dHalalas": "25000",
+        "cost7dHalalas": "25000",
+        "cost30dHalalas": "17500",
+        "cheapestOptionCode": "3",
+        "bestCostHalalas": "17500",
+        "secondBestCostHalalas": "22500",
+        "savingsVsNextBestHalalas": "5000",
+        "savingsVs2hHalalas": "5000",
+        "effectiveDailyCostHalalas": "583"
+      },
+      "derivation": [
+        "RCRC 50% concession applies to all fares, including First Class: 5 SAR 2h, 25 SAR 3d, 50 SAR 7d, 175 SAR 30d.",
+        "45 tickets -> 2-Hour 225 SAR vs 30-Day Pass 175 SAR -> 30-Day Pass wins by 50 SAR (5000 halalas); effective daily = round_half_up(17500 / 30) = 583 halalas."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "SA-RPT-AMOUNT-001: Exact SAR integer parser (0..10000 SAR, halalas in descriptor), rejecting decimals, grouping commas, spaces, and negatives",
+      "digits": 0,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "10000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,400",
+        null
+      ],
+      "extra": [
+        [
+          "4",
+          4
+        ],
+        [
+          "140",
+          140
+        ],
+        [
+          "350",
+          350
+        ],
+        [
+          "4.5",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "planDaysField": {
+        "basis": "SA-RPT-FIELD-PLANDAYS-001: planDays accepts whole integers 1..30 and retracts cost3dHalalas on empty, 0, negative, decimal, or >30",
+        "field": "planDays",
+        "outputId": "cost3dHalalas",
+        "valid": [
+          "30",
+          20000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "7.5",
+            null
+          ],
+          [
+            "31",
+            null
+          ]
+        ]
+      },
+      "weekdayDaysField": {
+        "basis": "SA-RPT-FIELD-WEEKDAYS-001: weekdayDays (Sun-Thu) accepts whole integers 0..5 and retracts weeklyTravelDays on invalid/out-of-range values",
+        "field": "weekdayDays",
+        "outputId": "weeklyTravelDays",
+        "valid": [
+          "5",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ]
+        ]
+      },
+      "weekendDaysField": {
+        "basis": "SA-RPT-FIELD-WEEKEND-001: weekendDays (Fri-Sat) accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+        "field": "weekendDays",
+        "outputId": "weeklyTravelDays",
+        "valid": [
+          "2",
+          7
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ]
+        ]
+      },
+      "tripsPerDayField": {
+        "basis": "SA-RPT-FIELD-TRIPS-001: tripsPerDay accepts whole integers 1..6 and retracts weeklyTickets on invalid values",
+        "field": "tripsPerDay",
+        "outputId": "weeklyTickets",
+        "valid": [
+          "2",
+          10
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "7",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ]
+        ]
+      },
+      "extraTicketsField": {
+        "basis": "SA-RPT-FIELD-EXTRA-001: extraTickets accepts whole integers 0..40 and retracts totalTickets on invalid values",
+        "field": "extraTickets",
+        "outputId": "totalTickets",
+        "valid": [
+          "2",
+          45
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "41",
+            null
+          ],
+          [
+            "3.5",
+            null
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "ticket2hToPass30dCliff": {
+        "basis": "SA-RPT-BOUNDARY-2H-30D-35: Standard 30-day break-even ties at 35 tickets (140 SAR) and flips to 30-Day Pass at 36 tickets (144 SAR vs 140 SAR)",
+        "field": "extraTickets",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "standard",
+            "planDays": "30",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "tripsPerDay": "1",
+            "extraTickets": "34"
+          },
+          0
+        ],
+        "at": [
+          {
+            "fareTier": "standard",
+            "planDays": "30",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "tripsPerDay": "1",
+            "extraTickets": "35"
+          },
+          0
+        ],
+        "after": [
+          {
+            "fareTier": "standard",
+            "planDays": "30",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "tripsPerDay": "1",
+            "extraTickets": "36"
+          },
+          3
+        ]
+      },
+      "pass7dToPass30d21v22DayCliff": {
+        "basis": "SA-RPT-BOUNDARY-7D-30D-22D: Daily Standard rider flips from 3x 7-Day Pass (120 SAR at 21d) to 30-Day Pass (140 SAR at 22d)",
+        "field": "planDays",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "standard",
+            "planDays": "20",
+            "weekdayDays": "5",
+            "weekendDays": "2",
+            "tripsPerDay": "2",
+            "extraTickets": "0"
+          },
+          2
+        ],
+        "at": [
+          {
+            "fareTier": "standard",
+            "planDays": "21",
+            "weekdayDays": "5",
+            "weekendDays": "2",
+            "tripsPerDay": "2",
+            "extraTickets": "0"
+          },
+          2
+        ],
+        "after": [
+          {
+            "fareTier": "standard",
+            "planDays": "22",
+            "weekdayDays": "5",
+            "weekendDays": "2",
+            "tripsPerDay": "2",
+            "extraTickets": "0"
+          },
+          3
+        ]
+      }
+    }
+  }
+}

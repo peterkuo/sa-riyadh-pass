@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "SA-RPT-AMOUNT-001: Exact SAR integer parser (0..10000 SAR, halalas in descriptor), rejecting decimals, grouping commas, spaces, and negatives",
+      "regional": true
+    },
+    "planDaysField": {
+      "kind": "field",
+      "basis": "SA-RPT-FIELD-PLANDAYS-001: planDays accepts whole integers 1..30 and retracts cost3dHalalas on empty, 0, negative, decimal, or >30",
+      "regional": true
+    },
+    "weekdayDaysField": {
+      "kind": "field",
+      "basis": "SA-RPT-FIELD-WEEKDAYS-001: weekdayDays (Sun-Thu) accepts whole integers 0..5 and retracts weeklyTravelDays on invalid/out-of-range values",
+      "regional": true
+    },
+    "weekendDaysField": {
+      "kind": "field",
+      "basis": "SA-RPT-FIELD-WEEKEND-001: weekendDays (Fri-Sat) accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+      "regional": true
+    },
+    "tripsPerDayField": {
+      "kind": "field",
+      "basis": "SA-RPT-FIELD-TRIPS-001: tripsPerDay accepts whole integers 1..6 and retracts weeklyTickets on invalid values",
+      "regional": true
+    },
+    "extraTicketsField": {
+      "kind": "field",
+      "basis": "SA-RPT-FIELD-EXTRA-001: extraTickets accepts whole integers 0..40 and retracts totalTickets on invalid values",
+      "regional": true
+    },
+    "ticket2hToPass30dCliff": {
+      "kind": "boundary",
+      "basis": "SA-RPT-BOUNDARY-2H-30D-35: Standard 30-day break-even ties at 35 tickets (140 SAR) and flips to 30-Day Pass at 36 tickets (144 SAR vs 140 SAR)",
+      "regional": true
+    },
+    "pass7dToPass30d21v22DayCliff": {
+      "kind": "boundary",
+      "basis": "SA-RPT-BOUNDARY-7D-30D-22D: Daily Standard rider flips from 3x 7-Day Pass (120 SAR at 21d) to 30-Day Pass (140 SAR at 22d)",
+      "regional": true
+    }
+  }
+}
